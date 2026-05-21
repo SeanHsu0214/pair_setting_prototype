@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convert RFQ CMS Prototype</title>
+    <link rel="stylesheet" href="./convert-rfq-cms.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sider">
+        <div class="brand">
+          <strong>Exchange</strong>
+        </div>
+        <nav class="menu" aria-label="CMS navigation">
+          <button class="menu-section muted" type="button">System Management <span>›</span></button>
+          <button class="menu-section muted" type="button">User Management <span>›</span></button>
+          <button class="menu-section muted" type="button">Risk Management <span>›</span></button>
+          <button class="menu-section muted" type="button">Finance Management <span>›</span></button>
+          <button class="menu-section open" type="button">Product Management <span>⌄</span></button>
+          <button class="menu-item active" type="button" data-page="coin">RFQ coin configuration</button>
+          <button class="menu-subhead" type="button">Convert</button>
+          <button class="menu-item" type="button" data-page="limit">Daily limit config</button>
+          <button class="menu-item" type="button" data-page="pair">Pair configuration</button>
+          <button class="menu-item" type="button" data-page="transactions">Convert transactions</button>
+          <button class="menu-subhead open" type="button">Auto-invest <span>⌄</span></button>
+          <button class="menu-item muted" type="button">Plan configuration</button>
+          <button class="menu-item muted" type="button">Plan Management</button>
+          <button class="menu-section muted" type="button">Operations Manage... <span>›</span></button>
+          <button class="menu-section muted" type="button">Payment Management <span>›</span></button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="breadcrumb">Product mgmt / Convert RFQ</div>
+            <h1 id="pageTitle">RFQ Coin Setting</h1>
+          </div>
+          <button class="activity-log-btn" id="activityLogBtn" type="button" aria-label="Activity Log" title="Activity Log">
+            <svg class="activity-log-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4.75a7.25 7.25 0 1 0 6.74 9.92" />
+              <path d="M12 8.2v4.15l2.8 1.75" />
+              <path d="M18 6.5h4" />
+              <path d="M17 10.5h5" />
+              <path d="M19 14.5h3" />
+            </svg>
+          </button>
+        </header>
+
+        <section class="page-panel active" id="page-coin">
+          <div class="panel-header">
+            <div>
+              <h2>RFQ Coin Setting</h2>
+              <p>Shared coin-level config for Convert RFQ and Auto Invest. Convert adds single transaction limits. Values are in USD value.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Coin</th>
+                  <th>Status</th>
+                  <th>Native spread (bps)</th>
+                  <th>Min transaction amount for Convert</th>
+                  <th>Max transaction amount for Convert</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="coinRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page-panel" id="page-limit">
+          <div class="panel-header">
+            <div>
+              <h2>Daily limit config</h2>
+              <p>This limit applies to per user per day. Amount is configured in USD value. Configureation time applied to UTC+8</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Updated time</th>
+                  <th>Daily limit</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="limitRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page-panel" id="page-pair">
+          <div class="panel-header">
+            <div>
+              <h2>Pair configuration</h2>
+              <p>Fee config is removed from this page. Pair setup focuses on quote expiry, spread, limits, and auditability.</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input class="input" id="pairSearch" placeholder="Search pair, base, quote, spread mode" />
+            <select class="input compact" id="pairMode">
+              <option value="all">All modes</option>
+              <option value="naive">Naive</option>
+              <option value="algo">Algo</option>
+            </select>
+            <select class="input compact" id="pairStatus">
+              <option value="all">All status</option>
+              <option value="enabled">Enabled</option>
+              <option value="paused">Paused</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pair</th>
+                  <th>Spread mode</th>
+                  <th>Quotation expiration time (seconds)</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="pairRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page-panel" id="page-transactions">
+          <div class="panel-header">
+            <div>
+              <h2>Convert Transaction Log</h2>
+              <p>Operational query page for RFQ transaction history, quote reference, fee, spread, and booking evidence.</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input class="input" id="txDateRange" placeholder="Date range" />
+            <input class="input compact" id="txTransactionId" placeholder="Transaction ID" />
+            <input class="input compact" id="txUserId" placeholder="User ID" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Transaction ID</th>
+                  <th>UserID</th>
+                  <th>Paid Asset</th>
+                  <th>Paid Amount</th>
+                  <th>Fee Charged (%)</th>
+                  <th>Fee Charged</th>
+                  <th>Rate</th>
+                  <th>Received Asset</th>
+                  <th>Received Amount</th>
+                </tr>
+              </thead>
+              <tbody id="txRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <div class="breadcrumb" id="drawerKicker">Edit config</div>
+          <h2 id="drawerTitle">Configuration</h2>
+        </div>
+        <button class="icon-btn" id="closeDrawerBtn" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-footer">
+        <button class="btn" id="cancelDrawerBtn" type="button">Cancel</button>
+        <button class="btn primary" id="saveDrawerBtn" type="button">Save changes</button>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./convert-rfq-cms.js"></script>
+  </body>
+</html>
